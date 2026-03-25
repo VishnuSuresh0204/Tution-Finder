@@ -1,0 +1,34 @@
+{% extends "STUDENT/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <h2>{{ institution.name }}</h2>
+  <p>{{ institution.address }}</p>
+  <p>Email: {{ institution.email }} | Phone: {{ institution.phone }}</p>
+  <hr>
+
+  <h4>Courses Offered</h4>
+  <ul>
+    {% for course in courses %}
+    <li>{{ course.name }} - {{ course.duration }} months</li>
+    {% empty %}
+    <li>No courses available.</li>
+    {% endfor %}
+  </ul>
+
+  <h4>Teachers</h4>
+  <ul>
+    {% for teacher in teachers %}
+    <li>{{ teacher.name }} - {{ teacher.qualification }}</li>
+    {% empty %}
+    <li>No teachers found.</li>
+    {% endfor %}
+  </ul>
+
+  <!-- Button to send admission request -->
+  <a href="/student_send_admission?inst_id={{ institution.id }}" class="btn btn-success">Send Admission Request</a>
+
+</div>
+{% endblock %}

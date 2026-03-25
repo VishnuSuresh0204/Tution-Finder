@@ -1,0 +1,109 @@
+{% extends "STUDENT/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+
+  <div class="row justify-content-center">
+    <div class="col-md-9 col-lg-8">
+
+      <div class="card shadow-lg border-0">
+
+        <!-- Header -->
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">
+            <i class="fa fa-user-edit"></i> Edit Profile
+          </h4>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body p-4">
+
+          <form method="POST" enctype="multipart/form-data" novalidate class="needs-validation">
+            {% csrf_token %}
+
+            <div class="row">
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Full Name</label>
+                <input type="text" name="name" value="{{ student.name }}"
+                       class="form-control"
+                       pattern="^[A-Za-z ]{3,50}$"
+                       required>
+                <div class="invalid-feedback">Enter a valid name (letters only, 3–50 chars).</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Email Address</label>
+                <input type="email" name="email" value="{{ student.email }}"
+                       class="form-control" required>
+                <div class="invalid-feedback">Enter a valid email address.</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Phone Number</label>
+                <input type="tel" name="phone" value="{{ student.phone }}"
+                       class="form-control"
+                       pattern="^[6-9]\d{9}$"
+                       maxlength="10" minlength="10"
+                       required>
+                <div class="invalid-feedback">Enter a valid 10-digit phone number.</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Class Level</label>
+                <input type="text" name="class_level" value="{{ student.class_level }}"
+                       class="form-control"
+                       pattern="^[0-9]{1,2}$"
+                       required>
+                <div class="invalid-feedback">Enter class level (1–12).</div>
+              </div>
+
+              <div class="col-12 mb-3">
+                <label class="font-weight-bold">Home Address</label>
+                <textarea name="address" class="form-control" rows="2" minlength="5" required>{{ student.address }}</textarea>
+                <div class="invalid-feedback">Address must be at least 5 characters.</div>
+              </div>
+
+              <div class="col-md-12 mb-3">
+                <label class="font-weight-bold">Profile Image</label>
+                <div class="custom-file">
+                  <input type="file" name="image" class="custom-file-input" id="customFile" accept="image/*">
+                  <label class="custom-file-label" for="customFile">Choose file</label>
+                </div>
+                <small class="text-muted">Leave blank to keep current image.</small>
+              </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-success px-5 mr-2">
+                <i class="fa fa-save"></i> Save Changes
+              </button>
+              <a href="/student_profile" class="btn btn-outline-secondary px-5">
+                Cancel
+              </a>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Add the following code if you want the name of the file appear on select
+  document.addEventListener('DOMContentLoaded', function () {
+    $("#customFile").on("change", function () {
+      var fileName = $(this).val().split("\\").pop();
+      $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+    });
+  });
+</script>
+{% endblock %}

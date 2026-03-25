@@ -1,0 +1,49 @@
+{% extends "STUDENT/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5" style="max-width:700px;">
+
+  <h2 class="mb-4">Submit Feedback</h2>
+
+  <div class="card p-4 shadow mb-5">
+    <form method="POST">
+      {% csrf_token %}
+      <label>Rating (1 - 5)</label>
+      <input type="number" name="rating" class="form-control mb-3" min="1" max="5" required>
+      <label>Message</label>
+      <textarea name="message" class="form-control mb-3" required></textarea>
+      <button class="btn btn-primary w-100">Submit</button>
+    </form>
+  </div>
+
+  <h3 class="mb-4">Your Feedback History</h3>
+  <div class="card p-4 shadow">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Rating</th>
+          <th>Message</th>
+          <th>Reply</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fb in feedbacks %}
+        <tr>
+          <td>{{ fb.rating }}</td>
+          <td>{{ fb.message }}</td>
+          <td>{{ fb.reply|default:"No reply yet" }}</td>
+          <td>{{ fb.date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center">No feedback history found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}

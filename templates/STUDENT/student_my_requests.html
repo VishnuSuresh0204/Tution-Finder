@@ -1,0 +1,69 @@
+{% extends "STUDENT/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <h2 class="mb-4">My Requests</h2>
+
+  <div class="card p-3 shadow">
+
+    {% if admission_requests or tuition_requests %}
+    <table class="table table-bordered">
+
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>To</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {% for a in admission_requests %}
+        <tr>
+          <td>Admission</td>
+          <td>{{ a.institution.name }}</td>
+          <td>{{ a.status }}</td>
+          <td>
+            {% if a.status|lower == "pending" %}
+            <a href="/cancel_admission?id={{ a.id }}" class="btn btn-danger btn-sm">
+              Cancel
+            </a>
+            {% else %}
+            —
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+
+        {% for t in tuition_requests %}
+        <tr>
+          <td>Tuition</td>
+          <td>{{ t.teacher.name }}</td>
+          <td>{{ t.status }}</td>
+          <td>
+            {% if t.status|lower == "pending" %}
+            <a href="/cancel_tuition?id={{ t.id }}" class="btn btn-danger btn-sm">
+              Cancel
+            </a>
+            {% else %}
+            —
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+
+      </tbody>
+    </table>
+
+    {% else %}
+    <p>No requests found.</p>
+    {% endif %}
+
+  </div>
+
+</div>
+{% endblock %}

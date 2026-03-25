@@ -1,0 +1,43 @@
+{% extends "STUDENT/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5" style="max-width:700px;">
+
+  <h2 class="mb-4">Submit Report</h2>
+
+  <div class="card p-4 shadow mb-5">
+    <form method="POST">
+      {% csrf_token %}
+      <label>Report Details</label>
+      <textarea name="report_text" class="form-control mb-3" required></textarea>
+      <button class="btn btn-danger w-100">Submit Report</button>
+    </form>
+  </div>
+
+  <h3 class="mb-4">Your Report History</h3>
+  <div class="card p-4 shadow">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Report Details</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reports %}
+        <tr>
+          <td>{{ r.report_text }}</td>
+          <td>{{ r.date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="2" class="text-center">No reports found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}

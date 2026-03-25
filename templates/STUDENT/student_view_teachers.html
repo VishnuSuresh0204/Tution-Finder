@@ -1,0 +1,46 @@
+{% extends "STUDENT/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <h2 class="mb-4">Available Teachers</h2>
+
+  <div class="row">
+
+    {% for t in teachers %}
+    <div class="col-md-4 mb-4">
+      <div class="card p-3 shadow text-center h-100">
+
+        {% if t.profile_image %}
+        <img src="{{ t.profile_image.url }}" class="rounded-circle mb-2 mx-auto" width="110" height="110" style="object-fit:cover;">
+        {% else %}
+        <img src="/static/images/profile.png" class="rounded-circle mb-2 mx-auto" width="110" height="110">
+        {% endif %}
+
+        <h5 class="mb-1">{{ t.name }}</h5>
+        <p class="text-muted mb-1">{{ t.specialization }}</p>
+        <p class="text-muted mb-1"><small>{{ t.experience }} yr{{ t.experience|pluralize }} exp</small></p>
+
+        {% if t.workType == "private" and t.fee_per_hour %}
+        <p class="mb-2">
+          <span class="badge badge-success" style="font-size:0.9rem;">
+            ₹{{ t.fee_per_hour }}/hr
+          </span>
+        </p>
+        {% endif %}
+
+        <a href="/student_send_tuition?teacher_id={{ t.id }}" class="btn btn-success btn-sm mt-auto">
+          Send Tuition Request
+        </a>
+
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">No teachers found.</p>
+    {% endfor %}
+
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "STUDENT/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <h2 class="mb-4">Student Dashboard</h2>
+
+  <div class="row">
+
+    <!-- Profile -->
+    <div class="col-md-4">
+      <div class="card p-3 shadow text-center">
+
+        {% if student.image %}
+        <img src="{{ student.image.url }}" width="140" height="140" class="rounded-circle mb-2">
+        {% else %}
+        <img src="/static/images/profile.png" width="140" height="140" class="rounded-circle mb-2">
+        {% endif %}
+
+        <h4>{{ student.name }}</h4>
+        <p>Class: {{ student.class_level }}</p>
+
+        <a href="/student_profile" class="btn btn-primary btn-sm">View Profile</a>
+      </div>
+    </div>
+
+    <!-- Requests Summary -->
+    <div class="col-md-8">
+      <div class="card p-3 shadow">
+
+        <h5>My Requests</h5>
+        <hr>
+
+        {% if requests %}
+        <table class="table table-bordered">
+          <tr>
+            <th>Type</th>
+            <th>To</th>
+            <th>Status</th>
+          </tr>
+
+          {% for req in requests %}
+          <tr>
+            <td>{{ req.type }}</td>
+            <td>{{ req.to }}</td>
+            <td>{{ req.status }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+
+        {% else %}
+        <p>No requests found.</p>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

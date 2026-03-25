@@ -1,0 +1,28 @@
+{% extends "STUDENT/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <h2 class="mb-4">Institutions</h2>
+
+  <div class="row">
+    {% for inst in institutions %}
+    <div class="col-md-4 mb-4">
+      <div class="card p-3 shadow">
+
+        <h4>{{ inst.name }}</h4>
+        <p>{{ inst.address }}</p>
+        <p>{{ inst.email }} | {{ inst.phone }}</p>
+
+      <a href="/student_institution_details?inst_id={{ inst.id }}" class="btn btn-primary btn-sm">View Details & Apply</a>
+
+      </div>
+    </div>
+    {% empty %}
+    <p>No institutions available.</p>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

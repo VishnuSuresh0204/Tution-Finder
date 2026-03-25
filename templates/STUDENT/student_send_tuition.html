@@ -1,0 +1,50 @@
+{% extends "STUDENT/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5" style="max-width:700px;">
+
+  <h2 class="mb-4">Send Tuition Request</h2>
+
+  <!-- Teacher Info banner -->
+  <div class="card p-3 shadow-sm mb-4">
+    <div class="d-flex align-items-center">
+      {% if teacher.profile_image %}
+      <img src="{{ teacher.profile_image.url }}" class="rounded-circle mr-3" width="60" height="60" style="object-fit:cover;">
+      {% else %}
+      <img src="/static/images/profile.png" class="rounded-circle mr-3" width="60" height="60">
+      {% endif %}
+      <div>
+        <h5 class="mb-0">{{ teacher.name }}</h5>
+        <small class="text-muted">{{ teacher.specialization }} &bull; {{ teacher.experience }} yr{{ teacher.experience|pluralize }} exp</small><br>
+        {% if teacher.fee_per_hour %}
+        <span class="badge badge-success mt-1" style="font-size:0.85rem;">₹{{ teacher.fee_per_hour }}/hr</span>
+        {% else %}
+        <small class="text-muted">Fee not specified</small>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-4 shadow">
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label>Tuition Type</label>
+      <select name="tuition_type" class="form-control mb-3">
+        <option value="home">Home Tuition (Teacher visits you)</option>
+        <option value="student_home">Student Home Tuition (You visit teacher)</option>
+      </select>
+
+      <label>Message</label>
+      <textarea name="message" class="form-control mb-3" placeholder="Describe your requirements..."></textarea>
+
+      <button class="btn btn-primary w-100">Send Request</button>
+
+    </form>
+
+  </div>
+
+</div>
+{% endblock %}
