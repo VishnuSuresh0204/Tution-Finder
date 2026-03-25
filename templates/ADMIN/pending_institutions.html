@@ -1,0 +1,40 @@
+{% extends "ADMIN/commen.html" %}
+{% load static %}
+
+{% block content %}
+<section class="admin_section layout_padding">
+  <div class="container">
+    <h2 class="main-heading text-center">Pending Institutions</h2>
+
+    <table class="table table-striped mt-4">
+      <thead class="thead-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for inst in institutions %}
+        <tr>
+          <td>{{ inst.id }}</td>
+          <td>{{ inst.name }}</td>
+          <td>{{ inst.email }}</td>
+          <td>{{ inst.phone }}</td>
+          <td>
+            <a href="/approve_institution?id={{ inst.id }}" class="btn btn-success btn-sm">Approve</a>
+            <a href="/reject_institution?id={{ inst.id }}" class="btn btn-warning btn-sm">Reject</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center">No pending institutions.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

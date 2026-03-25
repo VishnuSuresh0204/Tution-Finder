@@ -1,0 +1,48 @@
+{% extends "ADMIN/commen.html" %}
+{% load static %}
+
+{% block content %}
+<section class="admin_section layout_padding">
+  <div class="container">
+    <h2 class="main-heading text-center">All Teachers</h2>
+
+    <table class="table table-striped mt-4">
+      <thead class="thead-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for teacher in teachers %}
+        <tr>
+          <td>{{ teacher.id }}</td>
+          <td>{{ teacher.name }}</td>
+          <td>{{ teacher.email }}</td>
+          <td>{{ teacher.phone }}</td>
+          <td>{{ teacher.status|capfirst }}</td>
+          <td>
+            {% if teacher.status == 'pending' %}
+            <a href="/approve_teacher?id={{ teacher.id }}" class="btn btn-success btn-sm">Approve</a>
+            <a href="/reject_teacher?id={{ teacher.id }}" class="btn btn-warning btn-sm">Reject</a>
+            {% elif teacher.status == 'approved' %}
+            <a href="/block_teacher?id={{ teacher.id }}" class="btn btn-danger btn-sm">Block</a>
+            {% elif teacher.status == 'blocked' %}
+            <a href="/unblock_teacher?id={{ teacher.id }}" class="btn btn-primary btn-sm">Unblock</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center">No teachers found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

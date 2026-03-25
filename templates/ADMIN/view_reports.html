@@ -1,0 +1,36 @@
+{% extends "ADMIN/commen.html" %}
+
+{% load static %}
+
+{% block content %}
+<section class="admin_section layout_padding">
+  <div class="container">
+    <h2 class="main-heading text-center">Reports</h2>
+
+    <table class="table table-striped mt-4">
+      <thead class="thead-dark">
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Report</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for report in reports %}
+        <tr>
+          <td>{{ report.id }}</td>
+          <td>{{ report.user.username }}</td>
+          <td>{{ report.report_text }}</td>
+          <td>{{ report.date|date:"d M Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center">No reports found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

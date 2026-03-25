@@ -1,0 +1,41 @@
+{% extends "ADMIN/commen.html" %}
+{% load static %}
+
+{% block content %}
+<section class="admin_section layout_padding">
+  <div class="container">
+    <h2 class="main-heading text-center">Feedback</h2>
+
+    <table class="table table-striped mt-4">
+      <thead class="thead-dark">
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Rating</th>
+          <th>Message</th>
+          <th>Reply</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fb in feedbacks %}
+        <tr>
+          <td>{{ fb.id }}</td>
+          <td>{{ fb.user.username }}</td>
+          <td>{{ fb.rating }}</td>
+          <td>{{ fb.message }}</td>
+          <td>{{ fb.reply|default:"-" }}</td>
+          <td>
+            <a href="/reply_feedback?id={{ fb.id }}" class="btn btn-primary btn-sm">Reply</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center">No feedback found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
