@@ -1,0 +1,52 @@
+{% extends "INSTITUTE/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <h2>Teacher Applications</h2>
+
+  <table class="table table-striped mt-4">
+    <thead>
+      <tr>
+        <th>Teacher</th>
+        <th>Vacancy</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for app in applications %}
+      <tr>
+        <td>{{ app.teacher.name }}</td>
+        <td>{{ app.vacancy.title }}</td>
+        <td>{{ app.date|date:"d M Y" }}</td>
+        <td>
+          {% if app.status == "pending" %}
+          <span class="badge bg-warning text-dark">Pending</span>
+          {% elif app.status == "approved" %}
+          <span class="badge bg-success">Approved</span>
+          {% elif app.status == "rejected" %}
+          <span class="badge bg-danger">Rejected</span>
+          {% else %}
+          <span class="badge bg-secondary">{{ app.status }}</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if app.status == "pending" %}
+          <a href="/institution_approve_application?id={{ app.id }}" class="btn btn-success btn-sm">Approve</a>
+          <a href="/institution_reject_application?id={{ app.id }}" class="btn btn-danger btn-sm">Reject</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" class="text-center text-muted">No applications received.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</div>
+{% endblock %}

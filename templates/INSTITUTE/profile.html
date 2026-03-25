@@ -1,0 +1,98 @@
+{% extends "INSTITUTE/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Institution Profile</h4>
+      <button id="editBtn" class="btn btn-light btn-sm">Edit Profile</button>
+    </div>
+
+    <div class="card-body">
+
+      <form method="post" enctype="multipart/form-data" id="profileForm" novalidate class="needs-validation">
+        {% csrf_token %}
+
+        <!-- Name -->
+        <div class="form-group mb-3">
+          <label><strong>Name</strong></label>
+          <input type="text" name="name" class="form-control view-edit" value="{{ inst.name }}"
+                 minlength="3" required disabled>
+          <div class="invalid-feedback">Enter a valid institution name (min 3 chars).</div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group mb-3">
+          <label><strong>Email</strong></label>
+          <input type="email" name="email" class="form-control view-edit" value="{{ inst.email }}" required disabled>
+          <div class="invalid-feedback">Enter a valid email address.</div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group mb-3">
+          <label><strong>Phone</strong></label>
+          <input type="tel" name="phone" class="form-control view-edit" value="{{ inst.phone }}"
+                 pattern="^[6-9]\d{9}$" maxlength="10" minlength="10" required disabled>
+          <div class="invalid-feedback">Enter a valid 10-digit phone number.</div>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group mb-3">
+          <label><strong>Address</strong></label>
+          <textarea name="address" class="form-control view-edit" rows="2" minlength="5" required disabled>{{ inst.address }}</textarea>
+          <div class="invalid-feedback">Address must be at least 5 characters.</div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group mb-3">
+          <label><strong>Description</strong></label>
+          <textarea name="description" class="form-control view-edit" rows="4" maxlength="300" disabled>{{ inst.description }}</textarea>
+          <div class="form-text">Maximum 300 characters.</div>
+        </div>
+
+        <!-- Logo -->
+        <div class="form-group mb-3">
+          <label><strong>Logo</strong></label>
+          <div class="mb-2">
+            {% if inst.logo %}
+            <img src="{{ inst.logo.url }}" width="120" class="rounded border">
+            {% else %}
+            <p class="text-muted mb-0">No logo uploaded</p>
+            {% endif %}
+          </div>
+          <input type="file" name="logo" class="form-control view-edit" accept="image/*" disabled>
+        </div>
+
+        <!-- Save Button -->
+        <button id="saveBtn" type="submit" class="btn btn-success mt-2" style="display: none;">Save Changes</button>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript Toggle Edit + Validation -->
+<script>
+  const editBtn = document.getElementById("editBtn");
+  const saveBtn = document.getElementById("saveBtn");
+  const fields  = document.querySelectorAll(".view-edit");
+  const form    = document.getElementById("profileForm");
+
+  editBtn.addEventListener("click", () => {
+    fields.forEach(f => f.removeAttribute("disabled"));
+    saveBtn.style.display = "block";
+    editBtn.style.display = "none";
+  });
+
+  form.addEventListener("submit", function (event) {
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    form.classList.add("was-validated");
+  }, false);
+</script>
+
+{% endblock %}

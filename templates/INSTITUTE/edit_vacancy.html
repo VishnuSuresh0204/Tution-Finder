@@ -1,0 +1,66 @@
+{% extends "INSTITUTE/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4" style="max-width:700px;">
+
+    <h2 class="mb-4">Edit Vacancy</h2>
+
+    <div class="card shadow-sm p-4">
+      <form method="post" novalidate class="needs-validation">
+          {% csrf_token %}
+
+          <div class="form-group mb-3">
+              <label for="title"><strong>Title</strong></label>
+              <input type="text" id="title" name="title" class="form-control"
+                     value="{{ vacancy.title }}" minlength="3" required>
+              <div class="invalid-feedback">Enter a valid title (min 3 chars).</div>
+          </div>
+
+          <div class="form-group mb-3">
+              <label for="subject"><strong>Subject</strong></label>
+              <input type="text" id="subject" name="subject" class="form-control"
+                     value="{{ vacancy.subject }}" minlength="2" required>
+              <div class="invalid-feedback">Enter a valid subject.</div>
+          </div>
+
+          <div class="form-group mb-3">
+              <label for="salary"><strong>Salary</strong></label>
+              <input type="text" id="salary" name="salary" class="form-control"
+                     value="{{ vacancy.salary }}" pattern="^[\d,./\- ]+$" required>
+              <div class="invalid-feedback">Enter a valid salary amount.</div>
+          </div>
+
+          <div class="form-group mb-3">
+              <label for="description"><strong>Description</strong></label>
+              <textarea id="description" name="description" class="form-control"
+                        rows="4" maxlength="300">{{ vacancy.description }}</textarea>
+              <div class="form-text">Optional. Max 300 characters.</div>
+          </div>
+
+          <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">Update Vacancy</button>
+              <a href="/institution_view_vacancies" class="btn btn-secondary">Cancel</a>
+          </div>
+      </form>
+    </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  document.querySelectorAll('.needs-validation').forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+})();
+</script>
+
+{% endblock %}
+

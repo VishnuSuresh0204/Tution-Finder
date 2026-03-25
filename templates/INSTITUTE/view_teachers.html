@@ -1,0 +1,43 @@
+{% extends "INSTITUTE/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <h2 class="mb-4">Teachers in Your Institution</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover">
+      <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Qualification</th>
+          <th>Specialization</th>
+          <th>Experience (Years)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in teachers %}
+        <tr>
+          <td>{{ t.name }}</td>
+          <td>{{ t.email }}</td>
+          <td>{{ t.phone }}</td>
+          <td>{{ t.qualification }}</td>
+          <td>{{ t.specialization }}</td>
+          <td>{{ t.experience }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted">
+            No teachers have been assigned to your institution yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}
