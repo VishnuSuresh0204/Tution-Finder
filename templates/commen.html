@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+  <title>Adward</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.css" />
+  <link rel="stylesheet" href="/static/css/css-circular-prog-bar.css">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+
+  <!-- Custom Styles -->
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+
+  <!-- Custom Footer & Logo Styles -->
+  <style>
+    html,
+    body {
+      height: 100%;
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content-wrapper {
+      flex: 1;
+    }
+
+    /* Footer styling */
+    .footer_section {
+      background: #1c1c1c;
+      color: #ffffff;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .footer_section a {
+      color: #f8c400;
+      text-decoration: none;
+    }
+
+    .footer_section a:hover {
+      text-decoration: underline;
+    }
+
+    /* Logo text styling */
+    .navbar-brand span {
+      color: #007bff;
+      /* main logo color */
+      font-weight: 700;
+      font-size: 1.6rem;
+      transition: color 0.3s;
+    }
+
+    .navbar-brand:hover span {
+      color: #ff6600;
+      /* hover color */
+    }
+
+    /* Navbar active link styling */
+    .navbar-nav .nav-item.active .nav-link {
+      font-weight: 600;
+      color: #007bff !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- HEADER -->
+    <div class="top_container sub_pages">
+      <header class="header_section">
+        <div class="container">
+          <nav class="navbar navbar-expand-lg custom_nav-container">
+            <a class="navbar-brand" href="/">
+              <img src="/static/images/logo.png" alt="Logo">
+              <span>Adward</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <div class="d-flex ml-auto flex-column flex-lg-row align-items-center">
+                <ul class="navbar-nav">
+                  <li class="nav-item active">
+                    <a class="nav-link" href="/">Home</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/about">About</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/register_institution">Institute</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/register_teacher">Teacher</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/register_student">Student</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/login">Login</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </header>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <main class="content-wrapper">
+      {% block content %}
+      {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer_section">
+      <div class="container">
+        
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/js/jquery-3.4.1.min.js"></script>
+  <script src="/static/js/bootstrap.js"></script>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      {% if messages %}
+      {% for message in messages %}
+      Swal.fire({
+        icon: '{% if message.tags == "error" %}error{% elif message.tags == "success" %}success{% elif message.tags == "warning" %}warning{% else %}info{% endif %}',
+        title: '{{ message.tags|title }}',
+        text: '{{ message|escapejs }}',
+        timer: 3500,
+        timerProgressBar: true,
+        showConfirmButton: false
+      });
+      {% endfor %}
+      {% endif %}
+    });
+  </script>
+
+  <script>
+    function initMap() {
+      var map = new google.maps.Map(document.getElementById('map'), {
+        zoom: 11,
+        center: { lat: 40.645037, lng: -73.880224 }
+      });
+      new google.maps.Marker({
+        position: { lat: 40.645037, lng: -73.880224 },
+        map: map
+      });
+    }
+  </script>
+
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA8eaHt9Dh5H57Zh0xVTqxVdBFCvFMqFjQ&callback=initMap"
+    async defer></script>
+
+</body>
+
+</html>

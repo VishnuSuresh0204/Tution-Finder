@@ -1,0 +1,45 @@
+{% extends "commen.html" %}
+{% load static %}
+{% block content %}
+
+<section class="contact_section layout_padding">
+  <div class="container">
+
+    <h2 class="main-heading text-center mb-3">Login</h2>
+    <p class="text-center mb-5">Enter your credentials to continue</p>
+
+    <div class="contact_section-container">
+      <div class="row">
+        <div class="col-md-6 mx-auto">
+          <div class="contact-form p-4 border rounded shadow-sm">
+
+            <form method="POST">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                <input type="text" name="username" class="form-control" placeholder="Username" required>
+              </div>
+
+              <div class="mb-3">
+                <input type="password" name="password" class="form-control" placeholder="Password" required>
+              </div>
+
+              <div class="d-flex justify-content-center mt-4">
+                <button type="submit" class="btn btn-primary btn_on-hover px-5">Login</button>
+              </div>
+
+              <div class="mt-3 text-center">
+                <a href="/register_student">Don't have an account? Register</a>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

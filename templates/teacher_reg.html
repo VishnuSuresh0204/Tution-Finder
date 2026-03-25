@@ -1,0 +1,195 @@
+{% extends "commen.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="contact_section layout_padding">
+  <div class="container">
+
+    <h2 class="main-heading text-center mb-3">Teacher Registration</h2>
+    <p class="text-center mb-5">Create your account and start teaching</p>
+
+    <div class="contact_section-container">
+      <div class="row">
+        <div class="col-md-8 mx-auto">
+          <div class="contact-form p-4 border rounded shadow-sm">
+
+            <form method="POST" enctype="multipart/form-data" novalidate class="needs-validation">
+              {% csrf_token %}
+
+              <!-- Login -->
+              <div class="mb-3">
+                <input type="text" name="username" class="form-control"
+                       placeholder="Username"
+                       pattern="^[a-zA-Z0-9_]{4,15}$"
+                       required>
+                <div class="invalid-feedback">
+                  Username must be 4–15 characters.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <input type="password" name="password" class="form-control"
+                       placeholder="Password"
+                       pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$"
+                       required>
+                <div class="invalid-feedback">
+                  Minimum 6 characters with letters & numbers.
+                </div>
+              </div>
+
+              <hr>
+
+              <!-- Teacher Details -->
+              <div class="mb-3">
+                <input type="text" name="name" class="form-control"
+                       placeholder="Full Name"
+                       pattern="^[A-Za-z ]{3,50}$"
+                       required>
+                <div class="invalid-feedback">Enter a valid name.</div>
+              </div>
+
+              <div class="mb-3">
+                <input type="email" name="email" class="form-control"
+                       placeholder="Email"
+                       required>
+                <div class="invalid-feedback">Enter a valid email.</div>
+              </div>
+
+              <div class="mb-3">
+                <input type="tel" name="phone" class="form-control"
+                       placeholder="Phone"
+                       maxlength="10"
+                       minlength="10"
+                       pattern="^[6-9]\d{9}$"
+                       required>
+                <div class="invalid-feedback">Enter a valid 10-digit phone.</div>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" name="address" class="form-control"
+                       placeholder="Address"
+                       minlength="5"
+                       required>
+                <div class="invalid-feedback">Address must be at least 5 characters.</div>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" name="qualification" class="form-control"
+                       placeholder="Qualification"
+                       minlength="2"
+                       required>
+                <div class="invalid-feedback">Enter a valid qualification.</div>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" name="specialization" class="form-control"
+                       placeholder="Specialization"
+                       minlength="2"
+                       required>
+                <div class="invalid-feedback">Enter a valid specialization.</div>
+              </div>
+
+              <div class="mb-3">
+                <input type="number" name="experience" class="form-control"
+                       placeholder="Experience (Years)"
+                       min="0" max="50"
+                       required>
+                <div class="invalid-feedback">Enter valid experience (0–50).</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Profile Image:</label>
+                <input type="file" name="profile_image" class="form-control"
+                       accept="image/*"
+                       required>
+                <div class="invalid-feedback">Upload a valid image.</div>
+              </div>
+
+              <!-- Work Type -->
+              <div class="mb-3">
+                <label class="form-label">Work Type:</label>
+                <select name="workType" id="workType" class="form-control" required onchange="toggleFee()">
+                  <option value="">Select Work Type</option>
+                  <option value="private">Private</option>
+                  <option value="institution">Institution</option>
+                </select>
+                <div class="invalid-feedback">Please select work type.</div>
+              </div>
+
+              <!-- Fee -->
+              <div class="mb-3" id="feeDiv">
+                <input type="number" step="0.01" min="0" name="fee_per_hour" id="feeInput"
+                       class="form-control"
+                       placeholder="Fee per hour (₹)">
+                <div class="invalid-feedback">Enter valid fee.</div>
+              </div>
+
+              <!-- Submit -->
+              <div class="d-flex justify-content-center mt-4">
+                <button type="submit" class="btn btn-primary px-5">
+                  Register
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Validation Script -->
+<script>
+(function () {
+  'use strict';
+
+  const forms = document.querySelectorAll('.needs-validation');
+
+  Array.prototype.slice.call(forms).forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+
+      const workType = document.getElementById('workType').value;
+      const feeInput = document.getElementById('feeInput');
+
+      // Require fee only if private
+      if (workType === 'private' && !feeInput.value) {
+        feeInput.setCustomValidity("Required");
+      } else {
+        feeInput.setCustomValidity("");
+      }
+
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      form.classList.add('was-validated');
+
+    }, false);
+  });
+})();
+
+// Toggle fee field
+function toggleFee() {
+  const wt = document.getElementById('workType').value;
+  const feeDiv = document.getElementById('feeDiv');
+  const feeInput = document.getElementById('feeInput');
+
+  if (wt === 'private') {
+    feeDiv.style.display = 'block';
+    feeInput.required = true;
+  } else {
+    feeDiv.style.display = 'none';
+    feeInput.required = false;
+    feeInput.value = '';
+  }
+}
+
+window.onload = toggleFee;
+</script>
+
+{% endblock %}

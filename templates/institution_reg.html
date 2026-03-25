@@ -1,0 +1,132 @@
+{% extends "commen.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="contact_section layout_padding">
+  <div class="container">
+
+    <h2 class="main-heading text-center mb-3">Institution Registration</h2>
+    <p class="text-center mb-5">Register your institution to get started</p>
+
+    <div class="contact_section-container">
+      <div class="row">
+        <div class="col-md-8 mx-auto">
+          <div class="contact-form p-4 border rounded shadow-sm">
+
+            <form method="POST" enctype="multipart/form-data" novalidate class="needs-validation">
+              {% csrf_token %}
+
+              <!-- Login Credentials -->
+              <div class="mb-3">
+                <input type="text" name="username" class="form-control"
+                       placeholder="Username"
+                       pattern="^[a-zA-Z0-9_]{4,15}$"
+                       required>
+                <div class="invalid-feedback">
+                  Username must be 4–15 characters (letters, numbers, underscore).
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <input type="password" name="password" class="form-control"
+                       placeholder="Password"
+                       pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$"
+                       required>
+                <div class="invalid-feedback">
+                  Password must be at least 6 characters with letters and numbers.
+                </div>
+              </div>
+
+              <hr>
+
+              <!-- Institution Details -->
+              <div class="mb-3">
+                <input type="text" name="name" class="form-control"
+                       placeholder="Institution Name"
+                       minlength="3"
+                       required>
+                <div class="invalid-feedback">Enter a valid institution name.</div>
+              </div>
+
+              <div class="mb-3">
+                <input type="email" name="email" class="form-control"
+                       placeholder="Email"
+                       required>
+                <div class="invalid-feedback">Enter a valid email address.</div>
+              </div>
+
+              <div class="mb-3">
+                <input type="tel" name="phone" class="form-control"
+                       placeholder="Phone Number"
+                       maxlength="10"
+                       minlength="10"
+                       pattern="^[6-9]\d{9}$"
+                       required>
+                <div class="invalid-feedback">Enter a valid 10-digit phone number.</div>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" name="address" class="form-control"
+                       placeholder="Address"
+                       minlength="5"
+                       required>
+                <div class="invalid-feedback">Address must be at least 5 characters.</div>
+              </div>
+
+              <div class="mb-3">
+                <textarea name="description" class="form-control"
+                          placeholder="Description (optional)"
+                          rows="3"
+                          maxlength="300"></textarea>
+                <div class="form-text">Maximum 300 characters.</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Upload Logo:</label>
+                <input type="file" name="logo" class="form-control"
+                       accept="image/*"
+                       required>
+                <div class="invalid-feedback">Please upload a valid logo image.</div>
+              </div>
+
+              <!-- Submit -->
+              <div class="d-flex justify-content-center mt-4">
+                <button type="submit" class="btn btn-primary px-5">
+                  Register
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Bootstrap Validation Script -->
+<script>
+(function () {
+  'use strict';
+
+  const forms = document.querySelectorAll('.needs-validation');
+
+  Array.prototype.slice.call(forms).forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      form.classList.add('was-validated');
+
+    }, false);
+  });
+})();
+</script>
+
+{% endblock %}

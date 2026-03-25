@@ -1,0 +1,208 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+
+  <title>Adward</title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.css" />
+  <link rel="stylesheet" href="/static/css/css-circular-prog-bar.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+
+<style>
+  /* Footer always at bottom */
+  html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .content-wrapper {
+    flex: 1;
+  }
+
+  .footer_section {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+  }
+
+  .navbar-brand span {
+    color: #007bff; /* <-- Change this to any color you want */
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  .hero_section {
+    background: #f5f8fa;
+    padding: 80px 0;
+  }
+
+  .hero_section h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .hero_section h3 {
+    font-weight: 500;
+    color: #555;
+  }
+
+  .call_to-btn {
+    display: inline-flex;
+    align-items: center;
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .call_to-btn:hover {
+    background-color: #0056b3;
+    text-decoration: none;
+    color: #fff;
+  }
+
+  .main-heading {
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .vehicle_section .carousel-inner img {
+    max-height: 250px;
+    object-fit: contain;
+  }
+</style>
+
+</head>
+
+<body>
+
+  <div class="content-wrapper">
+
+    <!-- header section -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="/">
+            <img src="/static/images/logo.png" alt="">
+            <span>Adward</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item active"><a class="nav-link" href="/">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="registerDropdown" data-toggle="dropdown">Register</a>
+                <div class="dropdown-menu">
+                  <a class="dropdown-item" href="/register_institution">Institute</a>
+                  <a class="dropdown-item" href="/register_teacher">Teacher</a>
+                  <a class="dropdown-item" href="/register_student">Student</a>
+                </div>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- hero section -->
+    <section class="hero_section">
+      <div class="container d-flex align-items-center flex-wrap">
+        <div class="hero_detail-box col-md-6">
+          <h3>Welcome to</h3>
+          <h1>Adward Institute</h1>
+          <p>We provide personalized tuition classes with expert teachers, focused learning, and complete academic support for students of all levels.</p>
+          <a href="/about" class="call_to-btn mt-3">
+            <span>Learn More</span>
+            <img src="/static/images/right-arrow.png" alt="">
+          </a>
+        </div>
+        <div class="hero_img-container col-md-6 text-center">
+          <img src="/static/images/hero.png" alt="" class="img-fluid">
+        </div>
+      </div>
+    </section>
+
+    <!-- about section -->
+    <section class="about_section layout_padding">
+      <div class="container text-center">
+        <h2 class="main-heading">About Our Tuition Center</h2>
+        <p class="text-muted">Adward Tuition Center offers high-quality academic guidance, doubt clearance, revision support, and exam-focused training to help students achieve better results.</p>
+        <div class="about_img-box mt-4">
+          <img src="/static/images/kids.jpg" alt="" class="img-fluid w-100 rounded shadow-sm">
+        </div>
+      </div>
+    </section>
+
+    <!-- vehicle section -->
+    <section class="vehicle_section layout_padding mt-5">
+      <div class="container text-center">
+        <h2 class="main-heading">Transportation Facility</h2>
+        <p class="text-muted">Safe and reliable transportation services for students attending classes at our center.</p>
+        <div id="carouselExampleControls" class="carousel slide mt-4" data-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="/static/images/bus.png" class="d-block mx-auto" alt="Bus">
+            </div>
+            <div class="carousel-item">
+              <img src="/static/images/bus.png" class="d-block mx-auto" alt="Bus">
+            </div>
+            <div class="carousel-item">
+              <img src="/static/images/bus.png" class="d-block mx-auto" alt="Bus">
+            </div>
+          </div>
+          <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </a>
+          <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- landing text -->
+    <section class="landing_section layout_padding mt-5 text-center">
+      <h2 class="main-heading">Learn Better. Score Higher.</h2>
+      <h2 class="main-heading number_heading">Join Adward Tuition Today</h2>
+      <p class="text-muted">We provide structured lessons, interactive classes, and exam-oriented preparation to help students achieve academic excellence.</p>
+    </section>
+
+  </div> <!-- end content-wrapper -->
+
+  <!-- footer -->
+  <section class="footer_section">
+    <p>© 2026 Adward Tuition Center. All Rights Reserved.</p>
+  </section>
+
+  <script src="/static/js/jquery-3.4.1.min.js"></script>
+  <script src="/static/js/bootstrap.js"></script>
+</body>
+</html>
