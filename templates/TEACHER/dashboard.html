@@ -1,0 +1,156 @@
+{% extends "TEACHER/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+
+  <!-- Page Title -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="font-weight-bold">Teacher Dashboard</h2>
+    <span class="badge badge-primary p-2">
+      {{ teacher.workType|title }}
+    </span>
+  </div>
+
+  <div class="row">
+
+    <!-- Profile Card -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-lg border-0 text-center">
+        <div class="card-body">
+          {% if teacher.profile_image %}
+            <img src="{{ teacher.profile_image.url }}"
+                 class="rounded-circle mb-3 border"
+                 width="150" height="150">
+          {% else %}
+            <img src="/static/images/profile.png"
+                 class="rounded-circle mb-3 border"
+                 width="150" height="150">
+          {% endif %}
+
+          <h5 class="font-weight-bold mb-1">{{ teacher.name }}</h5>
+          <p class="text-muted mb-3">{{ teacher.specialization }}</p>
+
+          <a href="/teacher_profile" class="btn btn-outline-primary btn-sm">
+            View Profile
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="col-md-8">
+
+      {% if teacher.workType == "institution" %}
+      <!-- Institution Card -->
+      <div class="card shadow-sm border-left-primary mb-4">
+        <div class="card-body">
+          <h5 class="font-weight-bold text-primary">
+            <i class="fa fa-building"></i> Work Institution
+          </h5>
+          <hr>
+          <p>
+            You are currently working under
+            <b>{{ teacher.institution.name }}</b>.
+          </p>
+          <p class="small text-muted mb-0">
+            Private tuition requests are disabled.
+          </p>
+        </div>
+      </div>
+      {% else %}
+      <!-- Tuition Requests -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="font-weight-bold">
+            <i class="fa fa-envelope"></i> Pending Tuition Requests
+          </h5>
+          <hr>
+
+          {% if tuition_requests %}
+          <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+              <thead class="thead-light">
+                <tr>
+                  <th>Student</th>
+                  <th>Type</th>
+                  <th class="text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for req in tuition_requests %}
+                <tr>
+                  <td>{{ req.student.name }}</td>
+                  <td>
+                    <span class="badge badge-info">
+                      {{ req.tuition_type|title }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <a href="/teacher_tuition_requests"
+                       class="btn btn-sm btn-primary">
+                      Review
+                    </a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="text-muted mb-0">
+            No pending private requests.
+          </p>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Applications -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="font-weight-bold">
+            <i class="fa fa-briefcase"></i> Your Applications
+          </h5>
+          <hr>
+
+          {% if applications %}
+          <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+              <thead class="thead-dark">
+                <tr>
+                  <th>Vacancy</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for app in applications %}
+                <tr>
+                  <td>{{ app.vacancy.title }}</td>
+                  <td>
+                    {% if app.status == "pending" %}
+                      <span class="badge badge-warning p-2">Pending</span>
+                    {% elif app.status == "approved" %}
+                      <span class="badge badge-success p-2">Approved</span>
+                    {% else %}
+                      <span class="badge badge-danger p-2">Rejected</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="text-muted mb-0">
+            No applications yet.
+          </p>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,185 @@
+{% extends "TEACHER/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+
+  <div class="row justify-content-center">
+    <div class="col-md-9 col-lg-8">
+
+      <div class="card shadow-lg border-0">
+
+        <!-- Header -->
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">
+            <i class="fa fa-user-edit"></i> Edit Profile
+          </h4>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body p-4">
+
+          <form method="post" enctype="multipart/form-data" novalidate class="needs-validation">
+            {% csrf_token %}
+
+            <div class="row">
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Name</label>
+                <input type="text" name="name" value="{{ teacher.name }}"
+                       class="form-control"
+                       pattern="^[A-Za-z ]{3,50}$"
+                       required>
+                <div class="invalid-feedback">Enter a valid name (letters only).</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Email</label>
+                <input type="email" name="email" value="{{ teacher.email }}"
+                       class="form-control" required>
+                <div class="invalid-feedback">Enter a valid email address.</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Phone</label>
+                <input type="tel" name="phone" value="{{ teacher.phone }}"
+                       class="form-control"
+                       pattern="^[6-9]\d{9}$"
+                       maxlength="10" minlength="10" required>
+                <div class="invalid-feedback">Enter a valid 10-digit phone number.</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Experience (Years)</label>
+                <input type="number" name="experience" value="{{ teacher.experience }}"
+                       class="form-control" min="0" max="50" required>
+                <div class="invalid-feedback">Enter valid experience (0–50).</div>
+              </div>
+
+              <div class="col-12 mb-3">
+                <label class="font-weight-bold">Address</label>
+                <textarea name="address" class="form-control" rows="2" minlength="5" required>{{ teacher.address }}</textarea>
+                <div class="invalid-feedback">Address must be at least 5 characters.</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Qualification</label>
+                <input type="text" name="qualification" value="{{ teacher.qualification }}"
+                       class="form-control" minlength="2" required>
+                <div class="invalid-feedback">Enter your qualification.</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Specialization</label>
+                <input type="text" name="specialization" value="{{ teacher.specialization }}"
+                       class="form-control" minlength="2" required>
+                <div class="invalid-feedback">Enter your specialization.</div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="font-weight-bold">Work Mode</label>
+                <select name="workType" id="workType" class="form-control bg-light" disabled>
+                  <option value="private" {% if teacher.workType == 'private' %}selected{% endif %}>
+                    Private (Home Tuition)
+                  </option>
+                  <option value="institution" {% if teacher.workType == 'institution' %}selected{% endif %}>
+                    Work Under Institution
+                  </option>
+                </select>
+                <small class="text-muted">
+                  <i class="fa fa-info-circle"></i> Contact admin to change work mode.
+                </small>
+              </div>
+
+              <div class="col-md-6 mb-3" id="instDiv" style="display: none;">
+                <label class="font-weight-bold">Institution</label>
+                <select name="institution" class="form-control">
+                  <option value="">-- Select Institution --</option>
+                  {% for inst in institutions %}
+                  <option value="{{ inst.id }}" {% if teacher.institution.id == inst.id %}selected{% endif %}>
+                    {{ inst.name }}
+                  </option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <!-- Fee per hour (private only) -->
+              <div class="col-md-6 mb-3" id="feeDiv">
+                <label class="font-weight-bold">Fee per Hour (₹)</label>
+                <input type="number" step="0.01" min="0" id="feeInput" name="fee_per_hour"
+                  value="{{ teacher.fee_per_hour|default_if_none:'' }}"
+                  class="form-control" placeholder="e.g. 500">
+                <small class="text-muted">Set your hourly rate for students</small>
+                <div class="invalid-feedback">Enter a valid fee.</div>
+              </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-success px-4 mr-2">
+                <i class="fa fa-save"></i> Update
+              </button>
+              <a href="/teacher_profile" class="btn btn-outline-secondary px-4">
+                Cancel
+              </a>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const forms = document.querySelectorAll('.needs-validation');
+  Array.prototype.slice.call(forms).forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+
+      const wt = document.getElementById("workType").value;
+      const feeInput = document.getElementById("feeInput");
+
+      if (wt === 'private' && !feeInput.value) {
+        feeInput.setCustomValidity("Required");
+      } else {
+        feeInput.setCustomValidity("");
+      }
+
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+
+    }, false);
+  });
+})();
+
+function toggleInstitution() {
+  const type = document.getElementById("workType").value;
+  const instDiv = document.getElementById("instDiv");
+  const feeDiv = document.getElementById("feeDiv");
+  const feeInput = document.getElementById("feeInput");
+
+  if (type === "institution") {
+    instDiv.style.display = "block";
+    feeDiv.style.display = "none";
+    if (feeInput) feeInput.required = false;
+  } else {
+    instDiv.style.display = "none";
+    feeDiv.style.display = "block";
+    if (feeInput) feeInput.required = true;
+  }
+}
+
+window.onload = toggleInstitution;
+</script>
+{% endblock %}
+

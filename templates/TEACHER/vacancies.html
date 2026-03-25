@@ -1,0 +1,73 @@
+{% extends "TEACHER/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+
+  <!-- Page Title -->
+  <div class="text-center mb-4">
+    <h3 class="font-weight-bold">Available Vacancies</h3>
+    <p class="text-muted">Apply to institutions that match your profile</p>
+  </div>
+
+  <div class="row">
+
+    {% for vac in vacancies %}
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card h-100 shadow-sm border-0 vacancy-card">
+
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-primary font-weight-bold">
+            {{ vac.title }}
+          </h5>
+
+          <p class="mb-2">
+            <i class="fa fa-university text-muted"></i>
+            <strong> Institution:</strong> {{ vac.institution.name }}
+          </p>
+
+          <p class="mb-2">
+            <i class="fa fa-graduation-cap text-muted"></i>
+            <strong> Qualification:</strong> {{ vac.qualification }}
+          </p>
+
+          <p class="mb-3">
+            <i class="fa fa-briefcase text-muted"></i>
+            <strong> Experience:</strong> {{ vac.experience }} years
+          </p>
+
+          <!-- Button aligned at bottom -->
+          <div class="mt-auto">
+            <a href="{% url 'teacher_apply_vacancy' vac.id %}"
+               class="btn btn-primary btn-block">
+              <i class="fa fa-paper-plane"></i> Apply Now
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center">
+      <div class="alert alert-info shadow-sm">
+        <i class="fa fa-info-circle"></i>
+        No vacancies available at the moment.
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+<!-- Optional card hover effect -->
+<style>
+  .vacancy-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .vacancy-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "TEACHER/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+
+  <div class="text-center mb-4">
+    <h2 class="font-weight-bold">Tuition Requests</h2>
+    <p class="text-muted">Manage your pending and completed tuition requests</p>
+  </div>
+
+  {% if teacher.workType == "institution" %}
+  <div class="alert alert-warning shadow-sm">
+    <strong>Note:</strong> You are currently working under
+    <b>{{ teacher.institution.name }}</b>. Private tuition requests are disabled.
+    Switch to "Private" mode in your profile to accept home tuitions.
+  </div>
+  {% endif %}
+
+  {% if tuition_requests %}
+  <div class="table-responsive">
+    <table class="table table-hover table-bordered align-middle shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>Student</th>
+          <th>Tuition Type</th>
+          <th>Message</th>
+          <th>Status</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for req in tuition_requests %}
+        <tr>
+          <td>{{ req.student.name }}</td>
+          <td>{{ req.tuition_type|title }}</td>
+          <td>{{ req.message|default:"-" }}</td>
+          <td>
+            {% if req.status|lower == "pending" %}
+              <span class="badge bg-warning text-dark">Pending</span>
+            {% elif req.status|lower == "approved" %}
+              <span class="badge bg-success">Approved</span>
+            {% else %}
+              <span class="badge bg-danger">Rejected</span>
+            {% endif %}
+          </td>
+          <td class="text-center">
+            {% if req.status|lower == "pending" %}
+              <div class="d-flex justify-content-center gap-2">
+                <a href="/teacher_approve_tuition/?id={{ req.id }}" 
+                   class="btn btn-success btn-sm">
+                  <i class="fa fa-check"></i> Accept
+                </a>
+                <a href="/teacher_reject_tuition/?id={{ req.id }}" 
+                   class="btn btn-danger btn-sm">
+                  <i class="fa fa-times"></i> Reject
+                </a>
+              </div>
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="alert alert-info text-center shadow-sm">
+    <i class="fa fa-info-circle"></i> No tuition requests found.
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

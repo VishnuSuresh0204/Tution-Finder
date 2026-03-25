@@ -1,0 +1,155 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+  <title>Adward</title>
+
+  <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.css" />
+  <link rel="stylesheet" href="/static/css/css-circular-prog-bar.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+
+  <!-- Custom logo style -->
+  <style>
+    /* Logo text color and styling */
+    .navbar-brand span {
+      color: #007bff; /* Change to your preferred color */
+      font-weight: 700;
+      font-size: 1.6rem;
+      transition: color 0.3s;
+    }
+
+    /* Optional hover effect for logo */
+    .navbar-brand:hover span {
+      color: #ff6600; /* Logo text color on hover */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top_container">
+
+    <!-- Header -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+
+          <a class="navbar-brand" href="index.html">
+            <img src="/static/images/logo.png" alt="">
+            <span>Adward</span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <div class="d-flex ml-auto flex-column flex-lg-row align-items-center">
+
+              <ul class="navbar-nav">
+
+                <li class="nav-item active">
+                  <a class="nav-link" href="/teacher_home">Home</a>
+                </li>
+
+                <!-- DROPDOWN -->
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="teacherMenu" role="button"
+                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Teacher Portal
+                  </a>
+
+                  <div class="dropdown-menu" aria-labelledby="teacherMenu">
+                    <a class="dropdown-item" href="/teacher_dashboard">Dashboard</a>
+                    <a class="dropdown-item" href="/teacher_profile">Profile</a>
+                    <a class="dropdown-item" href="/teacher_vacancies">Vacancies</a>
+                    <a class="dropdown-item" href="/teacher_my_applications">My Applications</a>
+                    <a class="dropdown-item" href="/teacher_tuition_requests">Tuition Requests</a>
+                  </div>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link" href="/logout">Log out</a>
+                </li>
+
+              </ul>
+
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero_section">
+      <div class="hero-container container">
+
+        <div class="hero_detail-box">
+          <h3>Welcome Teacher,<br>Your Expertise Matters</h3>
+          <h1>Adward Tuition Center</h1>
+          <p>
+            Join our academic team and guide students toward strong fundamentals, improved learning habits,
+            and better performance. Your knowledge helps shape future achievers.
+          </p>
+
+          <div class="hero_btn-continer">
+            <a href="" class="call_to-btn btn_white-border">
+              <span>Contact</span>
+              <img src="/static/images/right-arrow.png" alt="">
+            </a>
+          </div>
+        </div>
+
+        <div class="hero_img-container">
+          <img src="/static/images/hero.png" alt="" class="img-fluid">
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about_section layout_padding">
+    <div class="container">
+
+      <h2 class="main-heading">About Our Tuition Center</h2>
+
+      <p class="text-center">
+        Adward Tuition Center connects skilled teachers with students who require academic support.
+        We focus on personalized teaching, flexible schedules, and strong subject guidance.
+      </p>
+
+      <div class="about_img-box">
+        <img src="/static/images/kids.jpg" alt="" class="img-fluid w-100">
+      </div>
+
+      <div class="d-flex justify-content-center mt-5">
+        <a href="" class="call_to-btn">
+          <span>Read More</span>
+          <img src="/static/images/right-arrow.png" alt="">
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <!-- <section class="container-fluid footer_section">
+    <p>Copyright © 2019 All Rights Reserved</p>
+  </section> -->
+
+  <script src="/static/js/jquery-3.4.1.min.js"></script>
+  <script src="/static/js/bootstrap.js"></script>
+
+</body>
+</html>

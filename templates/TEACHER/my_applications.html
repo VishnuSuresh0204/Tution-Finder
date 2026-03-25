@@ -1,0 +1,73 @@
+{% extends "TEACHER/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+
+  <!-- Title -->
+  <div class="text-center mb-4">
+    <h3 class="font-weight-bold">My Applications</h3>
+    <p class="text-muted">Track the status of your job applications</p>
+  </div>
+
+  <div class="card shadow-lg border-0">
+
+    <div class="card-body p-4">
+
+      {% if applications %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="thead-light">
+            <tr>
+              <th>Vacancy</th>
+              <th>Institution</th>
+              <th class="text-center">Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for app in applications %}
+            <tr>
+              <td class="font-weight-bold">
+                {{ app.vacancy.title }}
+              </td>
+
+              <td>
+                <i class="fa fa-university text-muted"></i>
+                {{ app.vacancy.institution.name }}
+              </td>
+
+              <td class="text-center">
+                {% if app.status == 'pending' %}
+                  <span class="badge badge-warning px-3 py-2">
+                    <i class="fa fa-clock-o"></i> Pending
+                  </span>
+                {% elif app.status == 'approved' %}
+                  <span class="badge badge-success px-3 py-2">
+                    <i class="fa fa-check-circle"></i> Approved
+                  </span>
+                {% else %}
+                  <span class="badge badge-danger px-3 py-2">
+                    <i class="fa fa-times-circle"></i> Rejected
+                  </span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+      {% else %}
+      <div class="alert alert-info text-center mb-0">
+        <i class="fa fa-info-circle"></i>
+        No applications found.
+      </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

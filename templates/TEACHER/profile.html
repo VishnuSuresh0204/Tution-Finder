@@ -1,0 +1,103 @@
+{% extends "TEACHER/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow-lg border-0">
+
+        <!-- Header -->
+        <div class="card-header bg-primary text-white text-center">
+          <h4 class="mb-0">Teacher Profile</h4>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body p-4">
+
+          <div class="text-center mb-4">
+            {% if teacher.profile_image %}
+              <img src="{{ teacher.profile_image.url }}"
+                   class="rounded-circle img-thumbnail shadow-sm mb-3"
+                   width="160" height="160">
+            {% else %}
+              <img src="/static/images/profile.png"
+                   class="rounded-circle img-thumbnail shadow-sm mb-3"
+                   width="160" height="160">
+            {% endif %}
+
+            <h4 class="font-weight-bold">{{ teacher.name }}</h4>
+            <p class="text-muted mb-0">{{ teacher.specialization }}</p>
+          </div>
+
+          <hr>
+
+          <!-- Details -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <p class="mb-1 text-muted">Email</p>
+              <p class="font-weight-bold">{{ teacher.email }}</p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <p class="mb-1 text-muted">Phone</p>
+              <p class="font-weight-bold">{{ teacher.phone }}</p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <p class="mb-1 text-muted">Qualification</p>
+              <p class="font-weight-bold">{{ teacher.qualification }}</p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <p class="mb-1 text-muted">Experience</p>
+              <p class="font-weight-bold">
+                {{ teacher.experience }} Years
+              </p>
+            </div>
+
+            <div class="col-12 mb-3">
+              <p class="mb-1 text-muted">Address</p>
+              <p class="font-weight-bold">{{ teacher.address }}</p>
+            </div>
+            <div class="col-md-6 mb-3">
+              <p class="mb-1 text-muted">Work Mode</p>
+              <p class="font-weight-bold">
+                {% if teacher.workType == "private" %}Private (Home Tuition){% else %}Under Institution{% endif %}
+              </p>
+            </div>
+
+            {% if teacher.workType == "private" %}
+            <div class="col-md-6 mb-3">
+              <p class="mb-1 text-muted">Fee per Hour</p>
+              <p class="font-weight-bold">
+                {% if teacher.fee_per_hour %}
+                  ₹{{ teacher.fee_per_hour }}
+                {% else %}
+                  <span class="text-muted">Not set</span>
+                {% endif %}
+              </p>
+            </div>
+            {% endif %}
+
+          </div>
+
+          <!-- Action -->
+          <div class="text-center mt-4">
+            <a href="/teacher_edit_profile"
+               class="btn btn-outline-primary px-4">
+              <i class="fa fa-edit"></i> Edit Profile
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

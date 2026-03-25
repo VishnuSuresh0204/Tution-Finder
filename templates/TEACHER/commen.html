@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+  <title>Adward Teacher Portal</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.css" />
+  <link rel="stylesheet" href="/static/css/css-circular-prog-bar.css">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+
+  <!-- Custom CSS -->
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+
+  <style>
+    html,
+    body {
+      height: 100%;
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content-wrapper {
+      flex: 1;
+      padding: 30px 15px;
+      background: #f9f9f9;
+    }
+
+    /* Footer styling */
+    .footer_section {
+      background: #1c1c1c;
+      color: #ffffff;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .footer_section a {
+      color: #f8c400;
+      text-decoration: none;
+    }
+
+    .footer_section a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navbar Logo */
+    .navbar-brand span {
+      color: #007bff;
+      font-weight: 700;
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .navbar-brand:hover span {
+      color: #ff6600;
+    }
+
+    /* Active navbar link */
+    .navbar-nav .nav-item.active .nav-link {
+      font-weight: 600;
+      color: #007bff !important;
+    }
+
+    /* Navbar spacing */
+    .navbar-nav .nav-item {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 767px) {
+      .content-wrapper {
+        padding: 20px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- HEADER -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="/teacher_home">
+            <img src="/static/images/logo.png" alt="Logo">
+            <span>Adward</span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto align-items-center">
+              <li class="nav-item active">
+                <a class="nav-link" href="/teacher_home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/teacher_dashboard">Dashboard</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/teacher_profile">Profile</a>
+              </li>
+
+              <!-- Manage Dropdown -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="teacherDropdown" role="button" data-toggle="dropdown"
+                  aria-haspopup="true" aria-expanded="false">
+                  Manage
+                </a>
+                <div class="dropdown-menu" aria-labelledby="teacherDropdown">
+                  <a class="dropdown-item" href="/teacher_vacancies">Vacancies</a>
+                  <a class="dropdown-item" href="/teacher_my_applications">My Applications</a>
+                  <a class="dropdown-item" href="/teacher_tuition_requests">Tuition Requests</a>
+                  <a class="dropdown-item" href="/teacher_view_feedback">Feedback</a>
+                </div>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="/logout">Log out</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main class="content-wrapper">
+      {% block content %}
+      {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer_section">
+      <div class="container">
+        <!-- <p>&copy; 2026 Adward Tuition Center. All Rights Reserved. <a href="#">Privacy Policy</a></p> -->
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/js/jquery-3.4.1.min.js"></script>
+  <script src="/static/js/bootstrap.js"></script>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      {% if messages %}
+      {% for message in messages %}
+      Swal.fire({
+        icon: '{% if message.tags == "error" %}error{% elif message.tags == "success" %}success{% elif message.tags == "warning" %}warning{% else %}info{% endif %}',
+        title: '{{ message.tags|title }}',
+        text: '{{ message|escapejs }}',
+        timer: 3500,
+        timerProgressBar: true,
+        showConfirmButton: false
+      });
+      {% endfor %}
+      {% endif %}
+    });
+  </script>
+
+</body>
+
+</html>
